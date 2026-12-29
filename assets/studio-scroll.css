@@ -1,0 +1,773 @@
+/* Blue-Hoodie Grandpa Studio — Shared Scroll-Driven Layout Stylesheet
+ * Modeled directly on campaigns/privacy-veil/scroll-prototype/index.html
+ * Calm neutral ink + single brand blue accent (#2563EB), 1px hairlines, WCAG AA contrast.
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --blue: #2563EB;
+  --blue-soft: #60A5FA;
+  --ink: #0B1220;
+  --surface: #111A2B;
+  --surface-hover: #162238;
+  --border: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --text: #F8FAFC;
+  --muted: #B8C7DE;
+  --subtle: #8FA3C2;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ink);
+}
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans JP", system-ui, sans-serif;
+  background: var(--ink);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--blue-soft);
+  outline-offset: 2px;
+}
+
+/* Scroll Progress Bar */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0;
+  background: var(--blue);
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* Unified Minimal Top Navigation */
+.site-nav {
+  position: fixed;
+  top: 4px;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 5vw;
+  background: rgba(11, 18, 32, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.brand-link img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--blue);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  color: var(--text);
+}
+
+/* Fixed Right-Side 3D Grandpa Stage (Signature Scroll Mechanic) */
+.stage {
+  position: fixed;
+  right: 3vw;
+  bottom: 0;
+  height: min(64vh, 570px);
+  z-index: 20;
+  pointer-events: none;
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.58));
+  transition: opacity 0.25s ease;
+}
+
+.stage video {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  display: block;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 0.35s ease;
+}
+
+.stage video.is-base {
+  opacity: 1;
+  z-index: 1;
+  transition: none;
+}
+
+.stage video.is-active {
+  opacity: 1;
+  z-index: 2;
+}
+
+/* Signature Floating White Speech Bubble — cleanly ABOVE grandpa's head (zero face/text overlap) */
+.bubble {
+  position: fixed;
+  right: 3vw;
+  bottom: calc(min(64vh, 570px) + 14px);
+  z-index: 25;
+  width: min(340px, 32vw);
+  background: #FFFFFF;
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 13px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.bubble.on {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  right: 118px;
+  bottom: -9px;
+  border: 9px solid transparent;
+  border-top-color: #FFFFFF;
+  border-bottom: 0;
+}
+
+/* Main Content Flow (Left Column Leaves Clean Breathing Room for Grandpa) */
+main {
+  position: relative;
+  z-index: 5;
+}
+
+section {
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding: 112px 6vw 80px;
+}
+
+section.hero-section {
+  min-height: 100vh;
+}
+
+.card {
+  width: 100%;
+  max-width: min(640px, 56vw);
+}
+
+.kicker {
+  color: var(--blue-soft);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: clamp(26px, 3.6vw, 40px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 800;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.85;
+}
+
+.meta-note {
+  margin-top: 12px;
+  color: var(--subtle);
+  font-size: 13px;
+}
+
+/* Actions / Buttons */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: #1D4ED8;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-hover);
+  border-color: var(--blue-soft);
+}
+
+/* Scroll Cue */
+.hint {
+  margin-top: 36px;
+  color: var(--subtle);
+  font-size: 13px;
+  font-weight: 600;
+  animation: bob 2s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint {
+    animation: none;
+  }
+  .bubble,
+  .stage {
+    transition: none;
+  }
+}
+
+/* Unified Hairline Lists / Product Grid (No Nested Card-in-Card Clutter) */
+.sheet-list {
+  margin-top: 26px;
+  border-top: 1px solid var(--border);
+}
+
+.sheet-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 4px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s ease;
+}
+
+a.sheet-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.sheet-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sheet-row p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.status-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue-soft);
+  padding: 3px 10px;
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.status-tag.muted {
+  color: var(--subtle);
+  border-color: var(--border);
+}
+
+/* Feature Slide Image (16:10 unclipped) */
+.shot {
+  margin-top: 26px;
+  width: 100%;
+  max-width: 640px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  display: block;
+}
+
+/* Pricing Strip */
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.price-cell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px 16px;
+}
+
+.price-cell b {
+  font-size: 26px;
+  display: block;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.price-cell b small {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.price-cell span {
+  display: block;
+  margin-top: 6px;
+  color: var(--subtle);
+  font-size: 13px;
+}
+
+/* Interactive Pose Lab Controls */
+.pose-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.pose-btn {
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.pose-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--blue-soft);
+}
+
+.pose-btn[aria-pressed="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #FFFFFF;
+}
+
+.pose-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Social / Accounts Hub */
+.link-row-arrow {
+  color: var(--blue-soft);
+  font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Footer */
+footer {
+  position: relative;
+  z-index: 5;
+  padding: 48px 6vw 110px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--subtle);
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 760px;
+}
+
+/* Back Breadcrumb */
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue-soft);
+  margin-bottom: 18px;
+}
+
+.crumb:hover {
+  text-decoration: underline;
+}
+
+/* Mobile Layout (Zero horizontal overflow, clean spacing above grandpa + bubble) */
+@media (max-width: 900px) {
+  .nav-links {
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .card {
+    max-width: 92vw;
+  }
+
+  h1 {
+    font-size: 32px;
+    margin-bottom: 14px;
+  }
+
+  .lead {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .btn-row {
+    margin-top: 18px;
+    gap: 10px;
+  }
+
+  .btn {
+    padding: 11px 16px;
+    font-size: 13px;
+  }
+
+  .hint {
+    margin-top: 16px;
+    font-size: 12px;
+  }
+
+  .stage {
+    height: 28vh;
+    right: 2px;
+    opacity: 0.96;
+  }
+
+  .bubble {
+    right: 12px;
+    bottom: calc(28vh + 8px);
+    width: auto;
+    max-width: 245px;
+    font-size: 12.5px;
+    padding: 9px 13px;
+    line-height: 1.45;
+  }
+
+  .bubble::after {
+    right: 78px;
+    bottom: -8px;
+    border-width: 8px;
+    border-bottom: 0;
+  }
+
+  section {
+    min-height: 76vh;
+    align-items: flex-start;
+    padding: 88px 5vw 42vh;
+  }
+
+  section.hero-section {
+    min-height: 92vh;
+  }
+
+  footer {
+    padding: 36px 5vw 42vh;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .nav-links {
+    display: none;
+  }
+}
+
+/* =====================================================================
+ * Blue 3D Particle Grandpa Hero (`index.html` only)
+ * Inspired by 21st.dev/@movin/components/particle-agent
+ * ===================================================================== */
+body.has-particle-hero.in-hero .stage,
+body.has-particle-hero.in-hero .bubble {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
+}
+
+body.has-particle-hero .stage {
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+section.particle-hero {
+  position: relative;
+  min-height: 100vh;
+  background: radial-gradient(circle at 72% 48%, rgba(29, 78, 216, 0.14) 0%, #030712 52%, #030712 100%);
+  overflow: hidden;
+  padding-top: 108px;
+  padding-bottom: 108px;
+}
+
+/* Seamless fade from obsidian hero (#030712) into studio ink (#0B1220) */
+section.particle-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 130px;
+  background: linear-gradient(180deg, rgba(3, 7, 18, 0) 0%, var(--ink) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.particle-stage {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 56vw;
+  min-width: 480px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.particle-stage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-card {
+  position: relative;
+  z-index: 4;
+  max-width: min(580px, 48vw);
+}
+
+@media (max-width: 900px) {
+  section.particle-hero {
+    min-height: 100svh;
+    padding: 86px 5vw 32px;
+    align-items: flex-start;
+  }
+
+  .particle-stage {
+    left: 0;
+    right: 0;
+    top: 48vh;
+    width: 100%;
+    min-width: 0;
+    height: 48vh;
+  }
+
+  .hero-card {
+    max-width: 92vw;
+    text-shadow: 0 2px 18px rgba(3, 7, 18, 0.9);
+  }
+}
+
+/* =====================================================================
+ * Minimal Link Hub Home (`index.html`) & Dedicated Tools Page (`tools/`)
+ * ===================================================================== */
+body.simple-home {
+  background: #030712;
+}
+
+body.simple-home section.particle-hero::after {
+  display: none;
+}
+
+.minimal-hero h1 {
+  font-size: clamp(44px, 6vw, 72px);
+  letter-spacing: 0.04em;
+  margin-bottom: 28px;
+}
+
+.simple-links {
+  display: flex;
+  flex-direction: column;
+  width: min(360px, 100%);
+  border-top: 1px solid var(--border);
+}
+
+.simple-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--border);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  transition: color 0.15s ease, border-color 0.15s ease, padding-left 0.15s ease;
+}
+
+.simple-link-row:hover {
+  color: var(--blue-soft);
+  border-bottom-color: rgba(96, 165, 250, 0.5);
+  padding-left: 8px;
+}
+
+body.simple-tools {
+  background: var(--ink);
+}
+
+section.tools-section {
+  min-height: 100vh;
+  align-items: flex-start;
+  padding-top: 120px;
+}
+
+.tools-list {
+  margin-top: 24px;
+}
+
+.tool-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 22px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tool-main-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tool-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  object-fit: cover;
+}
+
+.tool-name {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  body.simple-home section.particle-hero {
+    padding-top: 84px;
+    padding-bottom: 24px;
+  }
+
+  .minimal-hero h1 {
+    font-size: 38px;
+    margin-bottom: 16px;
+  }
+
+  .simple-links {
+    width: 100%;
+  }
+
+  .simple-link-row {
+    padding: 11px 2px;
+    font-size: 16px;
+  }
+
+  body.simple-home .btn-row {
+    margin-top: 16px;
+  }
+
+  body.simple-home .particle-stage {
+    top: 56vh;
+    height: 42vh;
+  }
+
+  section.tools-section {
+    padding: 98px 5vw 60px;
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "poses": {
+    "explain-point-thumbsup": {
+      "id": "explain-point-thumbsup",
+      "label_ja": "解説＆サムズアップ",
+      "caption_ja": "ワンクリックで解決じゃ！",
+      "file": "explain-point-thumbsup.webm",
+      "duration": 10.066,
+      "fps": 30,
+      "width": 640,
+      "height": 832,
+      "frames": 302,
+      "size_bytes": 4167319,
+      "key_hex": "#00F000",
+      "preview": "preview/explain-point-thumbsup.png"
+    },
+    "wave-welcome": {
+      "id": "wave-welcome",
+      "label_ja": "ようこそ（手振り）",
+      "caption_ja": "よく来たのぅ、ゆっくり見ていきなされ。",
+      "file": "wave-welcome.webm",
+      "duration": 10.066,
+      "fps": 30,
+      "width": 640,
+      "height": 832,
+      "frames": 302,
+      "size_bytes": 4240382,
+      "key_hex": "#00F400",
+      "preview": "preview/wave-welcome.png"
+    }
+  }
+}

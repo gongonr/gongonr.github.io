@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- TODO: プロダクト名と説明を差し替える -->
+  <title>[PRODUCT_NAME] — gongon の工房</title>
+  <meta name="description" content="[プロダクトの1行説明]">
+  <link rel="stylesheet" href="../../assets/studio-scroll.css">
+</head>
+<body data-pose-base="../../assets/poses/" data-pose-fallback="explain-point-thumbsup">
+  <div class="progress" id="bar" aria-hidden="true"></div>
+
+  <header class="site-nav">
+    <a class="brand-link" href="../../index.html">
+      <img src="../../assets/img/avatar-sns-1x1.png" alt="青いパーカーの老師アイコン">
+      <span>gongon｜AIと個人開発</span>
+    </a>
+    <nav class="nav-links" aria-label="サイト内ナビゲーション">
+      <a href="../../tools/index.html">ツール</a>
+      <a href="#feature">特徴</a>
+      <a href="#pricing">料金</a>
+    </nav>
+  </header>
+
+  <div class="bubble" id="bubble" aria-live="polite">[フックの一言（老師口調）]</div>
+  <div class="stage" aria-hidden="true">
+    <video id="grandpa" src="../../assets/poses/explain-point-thumbsup.webm" muted playsinline preload="auto"></video>
+  </div>
+
+  <main>
+    <!-- 1. 課題フック（shock-facepalm / wave-welcome） -->
+    <section class="hero-section" data-pose="shock-facepalm" data-say="[課題に対する老師のユーモアなツッコミ]">
+      <div class="card">
+        <a class="crumb" href="../../tools/index.html">← ツール一覧へ戻る</a>
+        <div class="kicker">[CATEGORY]</div>
+        <h1>[プロダクトで解決する<br>いちばん大きな悩み]。</h1>
+        <p class="lead">[2〜3行で、誰のどんな面倒をどう解決するか]</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="[STORE_OR_DOWNLOAD_URL]" target="_blank" rel="noopener noreferrer">無料で試す</a>
+          <a class="btn btn-ghost" href="../../index.html#links">SNSを見る</a>
+        </div>
+        <!-- <img class="shot" src="../../assets/products/[slug]/01-hero-ja.png" alt="[説明]"> -->
+        <div class="hint">↓ スクロールすると老師が説明します</div>
+      </div>
+    </section>
+
+    <!-- 2. 解決策・使い方（think-eureka / explain-point-thumbsup） -->
+    <section id="feature" data-pose="think-eureka" data-say="[解決策を閃く一言]">
+      <div class="card">
+        <div class="kicker">HOW IT WORKS</div>
+        <h2>[3ステップや仕組みの見出し]</h2>
+        <p class="lead">[簡潔な説明]</p>
+        <!-- <img class="shot" src="../../assets/products/[slug]/02-howto-ja.png" alt="[説明]"> -->
+      </div>
+    </section>
+
+    <!-- 3. 料金・CTA（bow-cheer） -->
+    <section id="pricing" data-pose="bow-cheer" data-say="まずは無料で試してみなされ。">
+      <div class="card">
+        <div class="kicker">PRICING</div>
+        <h2>[料金方針の見出し]</h2>
+        <div class="price-grid">
+          <div class="price-cell"><b>$0</b><span>Free</span></div>
+          <div class="price-cell"><b>$X</b><span>Pro</span></div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="[STORE_OR_DOWNLOAD_URL]" target="_blank" rel="noopener noreferrer">今すぐ使う</a>
+          <a class="btn btn-ghost" href="../../index.html">工房トップへ戻る</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© gongon｜AIと個人開発（@gongonaimedia）</span>
+    <a href="../../index.html">トップページへ戻る</a>
+  </footer>
+
+  <script src="../../assets/studio-scroll.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrivacyVeil — gongon の工房</title>
+  <meta name="description" content="Zoom・Google Meet の画面共有やスクショ前に、メール・売上・APIキーを100%ローカル処理で自動ぼかし・ダミー置換する Chrome 拡張機能。">
+  <link rel="stylesheet" href="../../assets/studio-scroll.css">
+</head>
+<body data-pose-base="../../assets/poses/" data-pose-fallback="explain-point-thumbsup">
+  <div class="progress" id="bar" aria-hidden="true"></div>
+
+  <header class="site-nav">
+    <a class="brand-link" href="../../index.html">
+      <img src="../../assets/img/avatar-sns-1x1.png" alt="青いパーカーの老師アイコン">
+      <span>gongon｜AIと個人開発</span>
+    </a>
+    <nav class="nav-links" aria-label="サイト内ナビゲーション">
+      <a href="../../tools/index.html">ツール</a>
+      <a href="#howto">使い方</a>
+      <a href="#persist">仕組み</a>
+      <a href="#pricing">料金</a>
+    </nav>
+  </header>
+
+  <div class="bubble" id="bubble" aria-live="polite">ひぃっ、画面共有でそれ見せたらアウトじゃ！</div>
+  <div class="stage" aria-hidden="true">
+    <video id="grandpa" src="../../assets/poses/explain-point-thumbsup.webm" muted playsinline preload="auto"></video>
+  </div>
+
+  <main>
+    <!-- Section 1: Problem Hook -->
+    <section class="hero-section" data-pose="shock-facepalm" data-say="ひぃっ、画面共有でそれ見せたらアウトじゃ！">
+      <div class="card">
+        <a class="crumb" href="../../tools/index.html">← ツール一覧へ戻る</a>
+        <div class="kicker">PRIVACYVEIL · CHROME 拡張機能</div>
+        <h1>画面共有の前に、<br>自動マスクと<br>ダミー置換を<br>1クリック。</h1>
+        <p class="lead">Zoom や Meet で売上・顧客メール・API キーを見せかけて背中に冷や汗をかく前に。100% ローカル処理（外部送信ゼロバイト）で、見せたくない情報だけ自動で隠します。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/dopgdpnmjmhepbfpmdmfbiclonomejnj?hl=ja" target="_blank" rel="noopener noreferrer">Chrome ウェブストアで無料で試す</a>
+          <a class="btn btn-ghost" href="https://gongonr.github.io/privacy-veil/" target="_blank" rel="noopener noreferrer">公式LPを開く</a>
+        </div>
+        <img class="shot" src="../../assets/products/privacy-veil/01-hero-ja.png" alt="PrivacyVeil の自動マスクとダミー置換比較画面">
+        <div class="hint">↓ スクロールすると老師が説明します</div>
+      </div>
+    </section>
+
+    <!-- Section 2: 3 Steps -->
+    <section id="howto" data-pose="think-eureka" data-say="3ステップだけじゃ。説明書は読まんでよい！">
+      <div class="card">
+        <div class="kicker">HOW TO USE</div>
+        <h2>手作業のぼかしは、<br>今日で卒業じゃ。</h2>
+        <p class="lead">スクショを撮るたびに画像ソフトを開いて塗りつぶす生活とはおさらば。アイコン（または <code>Alt+Shift+V</code>）を押すだけで保護し、終わったら一瞬で元通りです。</p>
+        <img class="shot" src="../../assets/products/privacy-veil/02-howto-ja.png" alt="インストール後3ステップで即保護できる使い方">
+      </div>
+    </section>
+
+    <!-- Section 3: Persistent & Zero Cloud -->
+    <section id="persist" data-pose="explain-point-thumbsup" data-say="ページを移動しても、保護は切れんぞ！">
+      <div class="card">
+        <div class="kicker">PERSISTENT PROTECTION</div>
+        <h2>ページ移動しても、<br>保護が切れない。</h2>
+        <p class="lead">会議中にリンクを踏んでも、SPA 画面遷移やリロードをしても、タブを切り替えてもマスクは追従します。しかも外部サーバーへの送信は 0 バイトです。</p>
+        <img class="shot" src="../../assets/products/privacy-veil/03-persist-ja.png" alt="ページ移動・リロード後も保護を維持する仕組み">
+      </div>
+    </section>
+
+    <!-- Section 4: Pricing & Links -->
+    <section id="pricing" data-pose="bow-cheer" data-say="まずは無料で試してみなされ。合わねばそれでよい！">
+      <div class="card">
+        <div class="kicker">PRICING</div>
+        <h2>まずは無料で体験。<br>気に入ったら永続版も。</h2>
+        <p class="lead">カード登録不要の無料枠（1日5回・手動指定は無制限）でまず動かしてみてください。決済・ライセンス管理は Polar.sh（MoR）経由で安全に処理されます。</p>
+
+        <div class="price-grid">
+          <div class="price-cell"><b>$0</b><span>Free（ずっと無料）</span></div>
+          <div class="price-cell"><b>$4.99<small>/月</small></b><span>Pro 月額</span></div>
+          <div class="price-cell"><b>$29<small>/年</small></b><span>Pro 年額</span></div>
+          <div class="price-cell"><b>$39</b><span>Pro 買い切り</span></div>
+        </div>
+
+        <img class="shot" src="../../assets/products/privacy-veil/05-privacy-pricing-ja.png" alt="PrivacyVeil のプライバシー設計と料金プラン">
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/dopgdpnmjmhepbfpmdmfbiclonomejnj?hl=ja" target="_blank" rel="noopener noreferrer">Chrome ウェブストアで入れる</a>
+          <a class="btn btn-ghost" href="https://zenn.dev/gongonaimedia/articles/c4060687fa2831" target="_blank" rel="noopener noreferrer">Zenn 技術記事</a>
+          <a class="btn btn-ghost" href="https://note.com/gongonaimedia/n/nce28827126e4" target="_blank" rel="noopener noreferrer">note 開発秘話</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© gongon｜AIと個人開発（@gongonaimedia）</span>
+    <a href="../../index.html">トップページへ戻る</a>
+  </footer>
+
+  <script src="../../assets/studio-scroll.js"></script>
+</body>
+</html>
